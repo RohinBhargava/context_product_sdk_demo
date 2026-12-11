@@ -1,0 +1,4 @@
+Catalog -> SQLite snapshot -> decision record
+Snapshot -> policy -> workflow -> agent -> MCP stub -> local receipt
+Creation/read/decision/policy/egress -> SQLite tenant audit log
+Baseline fixture environment -> local application log

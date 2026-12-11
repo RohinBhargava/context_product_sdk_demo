@@ -1,0 +1,129 @@
+[
+  {
+    "tenant_id": "northstar-bank",
+    "actor": "northstar-bank/analyst",
+    "action": "create",
+    "timestamp": "2026-12-11T19:54:13.613034Z",
+    "resource_id": "de899c58-1df0-45e7-abe1-2eb52a26e8cd@1",
+    "outcome": "allowed",
+    "policy_decision": "allowed",
+    "destination": null,
+    "redacted_fields": []
+  },
+  {
+    "tenant_id": "northstar-bank",
+    "actor": "northstar-bank/analyst",
+    "action": "decision",
+    "timestamp": "2026-12-11T19:54:13.617222Z",
+    "resource_id": "de899c58-1df0-45e7-abe1-2eb52a26e8cd@1",
+    "outcome": "allowed",
+    "policy_decision": "allowed",
+    "destination": null,
+    "redacted_fields": []
+  },
+  {
+    "tenant_id": "northstar-bank",
+    "actor": "northstar-bank/analyst",
+    "action": "egress.attempt",
+    "timestamp": "2026-12-11T19:54:13.619474Z",
+    "resource_id": "de899c58-1df0-45e7-abe1-2eb52a26e8cd@1",
+    "outcome": "allowed",
+    "policy_decision": "allowed",
+    "destination": "local-review",
+    "redacted_fields": []
+  },
+  {
+    "tenant_id": "northstar-bank",
+    "actor": "northstar-bank/analyst",
+    "action": "policy",
+    "timestamp": "2026-12-11T19:54:13.619899Z",
+    "resource_id": "de899c58-1df0-45e7-abe1-2eb52a26e8cd@1",
+    "outcome": "allowed",
+    "policy_decision": "allowed",
+    "destination": "local-review",
+    "redacted_fields": [
+      "borrower_alias",
+      "cash_bucket"
+    ]
+  },
+  {
+    "tenant_id": "northstar-bank",
+    "actor": "northstar-bank/analyst",
+    "action": "egress.allowed",
+    "timestamp": "2026-12-11T19:54:13.619976Z",
+    "resource_id": "de899c58-1df0-45e7-abe1-2eb52a26e8cd@1",
+    "outcome": "allowed",
+    "policy_decision": "allowed",
+    "destination": "local-review",
+    "redacted_fields": [
+      "borrower_alias",
+      "cash_bucket"
+    ]
+  },
+  {
+    "tenant_id": "northstar-bank",
+    "actor": "northstar-bank/analyst",
+    "action": "egress.attempt",
+    "timestamp": "2026-12-11T19:54:13.621838Z",
+    "resource_id": "de899c58-1df0-45e7-abe1-2eb52a26e8cd@1",
+    "outcome": "allowed",
+    "policy_decision": "allowed",
+    "destination": "unapproved",
+    "redacted_fields": []
+  },
+  {
+    "tenant_id": "northstar-bank",
+    "actor": "northstar-bank/analyst",
+    "action": "policy",
+    "timestamp": "2026-12-11T19:54:13.622374Z",
+    "resource_id": "de899c58-1df0-45e7-abe1-2eb52a26e8cd@1",
+    "outcome": "blocked",
+    "policy_decision": "destination-denied",
+    "destination": "unapproved",
+    "redacted_fields": []
+  },
+  {
+    "tenant_id": "northstar-bank",
+    "actor": "northstar-bank/analyst",
+    "action": "egress.blocked",
+    "timestamp": "2026-12-11T19:54:13.622443Z",
+    "resource_id": "de899c58-1df0-45e7-abe1-2eb52a26e8cd@1",
+    "outcome": "blocked",
+    "policy_decision": "destination-denied",
+    "destination": "unapproved",
+    "redacted_fields": []
+  },
+  {
+    "tenant_id": "northstar-bank",
+    "actor": "northstar-bank/analyst",
+    "action": "create",
+    "timestamp": "2026-12-11T19:54:13.624821Z",
+    "resource_id": "3e836df1-7860-4785-bc9b-74706c6fd48e@1",
+    "outcome": "allowed",
+    "policy_decision": "allowed",
+    "destination": null,
+    "redacted_fields": []
+  },
+  {
+    "tenant_id": "northstar-bank",
+    "actor": "northstar-bank/analyst",
+    "action": "decision",
+    "timestamp": "2026-12-11T19:54:13.626710Z",
+    "resource_id": "3e836df1-7860-4785-bc9b-74706c6fd48e@1",
+    "outcome": "blocked",
+    "policy_decision": "stale-context",
+    "destination": null,
+    "redacted_fields": []
+  },
+  {
+    "tenant_id": "northstar-bank",
+    "actor": "northstar-bank/auditor",
+    "action": "read",
+    "timestamp": "2026-12-11T19:54:13.628355Z",
+    "resource_id": "audit-events",
+    "outcome": "allowed",
+    "policy_decision": "allowed",
+    "destination": null,
+    "redacted_fields": []
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "review": {
+    "destination": "local-review",
+    "allowed": [
+      "public",
+      "internal"
+    ],
+    "redact": [
+      "restricted"
+    ]
+  }
+}

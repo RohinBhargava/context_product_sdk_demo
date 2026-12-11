@@ -1,0 +1,7 @@
+flowchart LR
+  catalog[Synthetic tenant catalog] --> snapshot[Versioned SQLite snapshot]
+  snapshot --> decision[Decision and freshness check]
+  snapshot --> policy[Destination and classification policy]
+  policy --> workflow[Workflow step] --> agent[Agent tool] --> mcp[Local MCP client] --> receipt[In-memory receipt]
+  policy --> audit[Tenant audit log]
+  decision --> audit
