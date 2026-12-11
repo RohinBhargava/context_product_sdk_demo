@@ -6,10 +6,10 @@ build-backend = "setuptools.build_meta"
 name = "context-product-sdk-demo"
 version = "0.1.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["fastapi>=0.115,<1", "pydantic>=2.10,<3", "SQLAlchemy>=2.0,<2.1", "PyJWT>=2.10,<3", "uvicorn>=0.32,<1"]
+dependencies = ["httpx>=0.27,<0.29", "fastapi>=0.115,<1", "pydantic>=2.10,<3", "SQLAlchemy>=2.0,<2.1", "PyJWT>=2.10,<3", "uvicorn>=0.32,<1"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "httpx>=0.27,<0.29", "ruff>=0.11,<1"]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
 
 [tool.setuptools.packages.find]
 include = ["context_sdk*", "baseline*", "hardened*", "scripts*"]

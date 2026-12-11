@@ -51,7 +51,7 @@ python scripts/generate_demo_evidence.py
 
 ```text
 context_product_sdk_demo/
-├── baseline/       app.py, controls.py, SECURITY_DEMO.md
+├── baseline/       app.py, bureau.py, controls.py, SECURITY_DEMO.md
 ├── hardened/       app.py, controls.py
 ├── context_sdk/    models.py, api.py, storage.py, identity.py, adapters.py
 ├── scripts/        generate_demo_evidence.py

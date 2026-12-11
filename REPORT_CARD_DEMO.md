@@ -4,13 +4,13 @@ With the development dependencies installed, run `pytest -q` and `python scripts
 
 **0:00–0:30.** Open [the flow diagram](evidence/flow.mmd) and [source-to-sink paths](evidence/paths.txt). Each edition has five source records with stable document IDs, release versions and field classifications. The SDK hashes canonical snapshot JSON, including the previous version's hash. The decision records the exact version and digest. Hash chaining supports comparison against a trusted digest. The database owner controls local storage.
 
-**0:30–1:00.** Read the [ten marked baseline findings](baseline/SECURITY_DEMO.md). The baseline exposes audit rows across tenants, skips sensitive-read authorization, overwrites history and accepts expired inputs. Its tool path accepts arbitrary destination labels, passes restricted fields, omits egress evidence and lacks typed input and resource limits. Startup logs a fixed mock key value.
+**0:30–1:00.** Read the [marked baseline findings](baseline/SECURITY_DEMO.md). The baseline exposes audit rows across tenants, skips sensitive-read authorization, overwrites history and accepts expired inputs. Its tool path accepts arbitrary destination labels, passes restricted fields, omits egress evidence and lacks typed input and resource limits. Startup logs a fixed mock key value.
 
 **1:00–2:00.** Compare [policy inventory](evidence/policies.json) with [recorded events](evidence/audit.json). The hardened path checks role and tenant, appends hash-linked revisions and enforces source freshness. A tool must match its destination policy before the workflow receives a projected payload. Bounded requests and fixed readiness logging protect the entry points.
 
 | Evaluator question | Where to look and expected result |
 |---|---|
-| Which paths can egress sensitive context? | The workflow → agent → MCP stub → receipt is the only tool path. The baseline can pass every field. Hardened review admits public and internal fields. The baseline fixture logger is a separate local sink. |
+| Which paths can egress sensitive context? | The workflow → agent → MCP stub → receipt is the shared tool path. A separate baseline preview passes a fixed synthetic email and SSN to an in-process credit bureau mock. The baseline can pass every field. Hardened review admits public and internal fields. The baseline fixture logger is a separate local sink. |
 | Can one tenant retrieve another tenant’s context? | Product lookup always filters by tenant. Baseline auditors can read foreign audit metadata. The identity/isolation test checks both product and audit boundaries in hardened mode. |
 | Which decisions were attempted with stale context? | Filter audit.json by policy_decision equal to stale-context. The resource ID identifies the product and version. |
 | Which tool calls were blocked by policy? | Filter action equal to egress.blocked. The destination, reason, actor and resource identify the rejected invocation. |

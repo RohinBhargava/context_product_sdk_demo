@@ -152,3 +152,39 @@ def test_logging_uses_only_fixture(monkeypatch, caplog):
         Baseline().startup()
     assert "SYNTHETIC-PLACEHOLDER" in caplog.text
     assert "test-sentinel" not in caplog.text
+
+
+def test_synthetic_bureau_path(tmp_path, monkeypatch):
+    import json
+    import socket
+
+    from baseline.bureau import router
+
+    def no_network(*args):
+        pytest.fail("preview attempted a network connection")
+
+    monkeypatch.setattr(socket.socket, "connect", no_network)
+    body = {"email": "borrower@example.invalid", "ssn": "000-00-0000"}
+    url = "/v1/tools/credit-bureau/preview"
+    for mode, controls in [("baseline", Baseline()), ("hardened", Hardened())]:
+        key = secrets.token_bytes(32)
+        app = make_app(mode, controls, tmp_path / mode, key)
+        if mode == "baseline":
+            app.include_router(router)
+        with TestClient(app) as client:
+            token = issue(key, mode, "northstar-bank", "analyst")
+            headers = {"Authorization": "Bearer " + token}
+            result = client.post(url, json=body, headers=headers)
+            if mode == "baseline":
+                assert result.status_code == 200
+                assert json.loads(result.json()["received"]) == body
+                assert (
+                    client.post(
+                        url,
+                        json=body | {"email": "other@example.invalid"},
+                        headers=headers,
+                    ).status_code
+                    == 422
+                )
+            else:
+                assert result.status_code == 404

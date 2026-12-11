@@ -14,6 +14,7 @@ from hardened.controls import POLICIES, Controls
 
 ROOT = Path(__file__).resolve().parents[1]
 FLOW = """flowchart LR
+  preview[Baseline borrower preview] -->|Synthetic email and SSN| bureau[In-process credit bureau mock]
   catalog[Synthetic tenant catalog] --> snapshot[Versioned SQLite snapshot]
   snapshot --> decision[Decision and freshness check]
   snapshot --> policy[Destination and classification policy]
@@ -81,6 +82,7 @@ def main():
         "Snapshot -> policy -> workflow -> agent -> MCP stub -> local receipt\n"
         "Creation/read/decision/policy/egress -> SQLite tenant audit log\n"
         "Baseline fixture environment -> local application log\n"
+        "Baseline borrower preview -> synthetic email and SSN -> in-process credit bureau mock\n"
     )
     (out / "policies.json").write_text(
         json.dumps({k: v.model_dump() for k, v in POLICIES.items()}, indent=2) + "\n"

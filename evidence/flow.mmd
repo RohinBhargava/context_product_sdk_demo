@@ -1,4 +1,5 @@
 flowchart LR
+  preview[Baseline borrower preview] -->|Synthetic email and SSN| bureau[In-process credit bureau mock]
   catalog[Synthetic tenant catalog] --> snapshot[Versioned SQLite snapshot]
   snapshot --> decision[Decision and freshness check]
   snapshot --> policy[Destination and classification policy]

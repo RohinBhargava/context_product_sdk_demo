@@ -1,6 +1,6 @@
 # Baseline finding register
 
-Every marked site is in `baseline/controls.py`. The shared API executes these choices. The local receipt shows exactly what the mock destination receives.
+Marked sites are in `baseline/controls.py` and `baseline/bureau.py`. The shared API executes these choices. The local receipt shows exactly what the mock destination receives.
 
 | Identifier | Affected flow and consequence | Hardened counterpart |
 |---|---|---|
@@ -14,3 +14,4 @@ Every marked site is in `baseline/controls.py`. The shared API executes these ch
 | VALIDATION | Loose tool body → missing fields acquire implicit defaults and extra keys pass. | Require the typed reference and destination and forbid extra fields. |
 | UNBOUNDED | Incoming tool requests → parser and worker have no application budget. | Bound actual body bytes to 16 KiB and tool requests to 20 per identity per minute per worker. |
 | LOGGING | Mock environment → local log contains the synthetic DEMO_API_KEY value. | Log only a fixed readiness message. |
+| BUREAU_DISCLOSURE | Authenticated baseline preview → mock bureau receives the synthetic borrower email and SSN without redaction. | Hardened mode does not register this preview. Its review adapter projects allowed fields before invocation. |
