@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 2,
+  "overall": 10,
+  "headline": "context-product-sdk-demo: 8 checklist item(s) could not be assessed offline and score zero; 1 deterministic finding(s) across 10 module(s).",
+  "caveat": "Deterministic checks only. Compliance, security and governance are scored from static analysis of the checklist items those checks cover; scalability and observability need judgement a source read cannot supply and are left unassessed rather than scored zero. The overall score is weighted across the scored rails only. A checklist item whose checks found nothing to read is unassessed and scores zero. All five rails need an agent's judgement, which the studio surface provides.",
+  "phase": "audit",
+  "step": "audit",
+  "frameworks": [],
+  "dimensions": {
+    "compliance": {
+      "score": 0,
+      "summary": "2 of 2 item(s) could not be assessed: the offline checks found nothing to read. They score zero.",
+      "items": [
+        {
+          "label": "Sensitive fields are encrypted at rest",
+          "status": "unassessed",
+          "detail": "No entities with data classifications were found, so nothing shows how sensitive data is stored, isolated, kept or erased. Declare entities with ForkLaunch compliance fields, or run `forklaunch score` online for a full source review.",
+          "criterion": "cmp-encryption-at-rest",
+          "checks": [
+            {
+              "id": "encryptor-registration",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "tenant-em-wiring",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "better-auth-encryption-context",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "object-store-public-access",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "object-store-bucket-managed-in-app",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            }
+          ]
+        },
+        {
+          "label": "Sensitive data is identified and handled according to its sensitivity",
+          "status": "unassessed",
+          "detail": "No entities with data classifications were found, so nothing shows how sensitive data is stored, isolated, kept or erased. Declare entities with ForkLaunch compliance fields, or run `forklaunch score` online for a full source review.",
+          "criterion": "cmp-data-classification",
+          "checks": [
+            {
+              "id": "possible-misclassification",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "ai-provider-direct",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "email-protected-data",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "sms-protected-data",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "whatsapp-protected-data",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "voice-protected-data",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "payments-protected-data",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            }
+          ]
+        }
+      ],
+      "questions": [],
+      "findings": []
+    },
+    "governance": {
+      "score": 0,
+      "summary": "3 of 3 item(s) could not be assessed: the offline checks found nothing to read. They score zero.",
+      "items": [
+        {
+          "label": "How long data is kept, and how it is deleted, is defined",
+          "status": "unassessed",
+          "detail": "No entities with data classifications were found, so nothing shows how sensitive data is stored, isolated, kept or erased. Declare entities with ForkLaunch compliance fields, or run `forklaunch score` online for a full source review.",
+          "criterion": "gov-data-retention",
+          "checks": [
+            {
+              "id": "retention-wiring",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            }
+          ]
+        },
+        {
+          "label": "Users can request data export and erasure",
+          "status": "unassessed",
+          "detail": "No entities with data classifications were found, so nothing shows how sensitive data is stored, isolated, kept or erased. Declare entities with ForkLaunch compliance fields, or run `forklaunch score` online for a full source review.",
+          "criterion": "gdpr-erasure",
+          "checks": [
+            {
+              "id": "erasure-wiring",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            }
+          ]
+        },
+        {
+          "label": "The app builds cleanly to its declared parameters (construction check passes)",
+          "status": "unassessed",
+          "detail": "No ForkLaunch-wired service or worker was found, so there is no declared construction to check. Run `forklaunch score` online for a full source review.",
+          "criterion": "gov-construction",
+          "checks": [
+            {
+              "id": "managed-provider-credentials",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "object-store-wiring",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "object-store-static-credentials",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "presigned-upload-unbounded",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "capability-wiring",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "email-provider-direct-in-managed",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "sms-provider-direct-in-managed",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "whatsapp-provider-direct-in-managed",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "voice-provider-direct-in-managed",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "payments-stripe-keys-in-managed",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            }
+          ]
+        }
+      ],
+      "questions": [],
+      "findings": []
+    },
+    "observability": {
+      "score": 0,
+      "summary": "Not assessed. Instrumentation wiring is visible, but whether it covers what matters is a judgement.",
+      "items": [],
+      "questions": [],
+      "findings": [],
+      "pending": true
+    },
+    "scalability": {
+      "score": 0,
+      "summary": "Not assessed. Load characteristics and data growth are not visible in source.",
+      "items": [],
+      "questions": [],
+      "findings": [],
+      "pending": true
+    },
+    "security": {
+      "score": 25,
+      "summary": "3 of 4 item(s) could not be assessed: the offline checks found nothing to read. They score zero.",
+      "items": [
+        {
+          "label": "One customer cannot see or change another customer’s data",
+          "status": "unassessed",
+          "detail": "No entities with data classifications were found, so nothing shows how sensitive data is stored, isolated, kept or erased. Declare entities with ForkLaunch compliance fields, or run `forklaunch score` online for a full source review.",
+          "criterion": "sec-tenant-isolation",
+          "checks": [
+            {
+              "id": "tenant-isolation-wiring",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "tenant-context-half-wired",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            }
+          ]
+        },
+        {
+          "label": "Every endpoint requires sign-in unless it is explicitly public",
+          "status": "unassessed",
+          "detail": "No routes were found for the offline checks to read, so nothing shows which endpoints require sign-in or validate their input. Declare routes with ForkLaunch contracts, or run `forklaunch score` online for a full source review.",
+          "criterion": "sec-authn",
+          "checks": [
+            {
+              "id": "route-auth-missing",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "route-outside-framework",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            },
+            {
+              "id": "route-scan-incomplete",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            }
+          ]
+        },
+        {
+          "label": "No installed dependency has a known vulnerability or is malicious",
+          "status": "pending",
+          "detail": "25 pinned package versions were not checked against the vulnerability database: the offline card uses only cached advisory lookups; run `forklaunch compliance audit` online once to fill the cache.",
+          "criterion": "sec-dependencies",
+          "checks": [
+            {
+              "id": "dependency-vulnerable",
+              "status": "pass",
+              "detail": "No problems found by this check."
+            },
+            {
+              "id": "dependency-malicious",
+              "status": "pass",
+              "detail": "No problems found by this check."
+            },
+            {
+              "id": "dependency-informational",
+              "status": "pass",
+              "detail": "No problems found by this check."
+            },
+            {
+              "id": "dependency-lockfile-missing",
+              "status": "pass",
+              "detail": "No problems found by this check."
+            },
+            {
+              "id": "dependency-scan-incomplete",
+              "status": "review",
+              "detail": "1 finding: 25 pinned package versions were not checked against the vulnerability database: the offline card uses only cached advisory lookups; run `forklaunch compliance audit` online once to fill the cache."
+            }
+          ]
+        },
+        {
+          "label": "Incoming data is validated before it is trusted",
+          "status": "unassessed",
+          "detail": "No routes were found for the offline checks to read, so nothing shows which endpoints require sign-in or validate their input. Declare routes with ForkLaunch contracts, or run `forklaunch score` online for a full source review.",
+          "criterion": "sec-input-validation",
+          "checks": [
+            {
+              "id": "stripe-webhook-unverified",
+              "status": "skipped",
+              "detail": "Nothing for this check to read."
+            }
+          ]
+        }
+      ],
+      "questions": [],
+      "findings": [
+        {
+          "severity": "high",
+          "title": "Every pinned version was checked for advisories (context-product-sdk-demo)",
+          "detail": "25 pinned package versions were not checked against the vulnerability database: the offline card uses only cached advisory lookups; run `forklaunch compliance audit` online once to fill the cache.",
+          "fix": "Fix any lockfile the finding names, unset FORKLAUNCH_NO_ADVISORY_LOOKUP if it is set, and run `forklaunch compliance audit` with network access so pinned versions can be looked up in the advisory database. Audit unsupported Git/private-registry sources at their pinned revisions separately.",
+          "source": "cli",
+          "criterion": "sec-dependencies"
+        }
+      ]
+    }
+  },
+  "generatedAt": "2026-12-11T19:55:17Z",
+  "remediationPrompt": "Harden this repository against its ForkLaunch report card (offline: deterministic wiring checks only).\nBaseline: 10/100. context-product-sdk-demo: 8 checklist item(s) could not be assessed offline and score zero; 1 deterministic finding(s) across 10 module(s).\nCaveat: Deterministic checks only. Compliance, security and governance are scored from static analysis of the checklist items those checks cover; scalability and observability need judgement a source read cannot supply and are left unassessed rather than scored zero. The overall score is weighted across the scored rails only. A checklist item whose checks found nothing to read is unassessed and scores zero. All five rails need an agent's judgement, which the studio surface provides.\n\nLOOP\n1. Fix the findings below in severity order. Inspect the code before accepting a finding, fix every place a shared cause appears, and add a test for each fix.\n2. After each batch run `forklaunch score --offline --json` (fast, free, deterministic) and confirm the finding is gone. A score that does not move means the fix did not take effect.\n3. When the offline checks are clean, run `forklaunch score --prompt --no-share` for the full assessment (every category, judged criteria) and continue from the prompt it prints. The offline score covers only the deterministic checks; do not stop at it.\n4. Never weaken a control, suppress a finding or remove functionality to raise the score.\n\nFINDINGS\n- [security; high] Every pinned version was checked for advisories (context-product-sdk-demo)\n  Evidence: 25 pinned package versions were not checked against the vulnerability database: the offline card uses only cached advisory lookups; run `forklaunch compliance audit` online once to fill the cache.\n  Remediation: Fix any lockfile the finding names, unset FORKLAUNCH_NO_ADVISORY_LOOKUP if it is set, and run `forklaunch compliance audit` with network access so pinned versions can be looked up in the advisory database. Audit unsupported Git/private-registry sources at their pinned revisions separately.\n\nOUTSTANDING CHECKLIST ITEMS\n- [compliance] Sensitive fields are encrypted at rest: unassessed\n  Evidence: No entities with data classifications were found, so nothing shows how sensitive data is stored, isolated, kept or erased. Declare entities with ForkLaunch compliance fields, or run `forklaunch score` online for a full source review.\n- [compliance] Sensitive data is identified and handled according to its sensitivity: unassessed\n  Evidence: No entities with data classifications were found, so nothing shows how sensitive data is stored, isolated, kept or erased. Declare entities with ForkLaunch compliance fields, or run `forklaunch score` online for a full source review.\n- [governance] How long data is kept, and how it is deleted, is defined: unassessed\n  Evidence: No entities with data classifications were found, so nothing shows how sensitive data is stored, isolated, kept or erased. Declare entities with ForkLaunch compliance fields, or run `forklaunch score` online for a full source review.\n- [governance] Users can request data export and erasure: unassessed\n  Evidence: No entities with data classifications were found, so nothing shows how sensitive data is stored, isolated, kept or erased. Declare entities with ForkLaunch compliance fields, or run `forklaunch score` online for a full source review.\n- [governance] The app builds cleanly to its declared parameters (construction check passes): unassessed\n  Evidence: No ForkLaunch-wired service or worker was found, so there is no declared construction to check. Run `forklaunch score` online for a full source review.\n- [security] One customer cannot see or change another customer’s data: unassessed\n  Evidence: No entities with data classifications were found, so nothing shows how sensitive data is stored, isolated, kept or erased. Declare entities with ForkLaunch compliance fields, or run `forklaunch score` online for a full source review.\n- [security] Every endpoint requires sign-in unless it is explicitly public: unassessed\n  Evidence: No routes were found for the offline checks to read, so nothing shows which endpoints require sign-in or validate their input. Declare routes with ForkLaunch contracts, or run `forklaunch score` online for a full source review.\n- [security] No installed dependency has a known vulnerability or is malicious: pending\n  Evidence: 25 pinned package versions were not checked against the vulnerability database: the offline card uses only cached advisory lookups; run `forklaunch compliance audit` online once to fill the cache.\n- [security] Incoming data is validated before it is trusted: unassessed\n  Evidence: No routes were found for the offline checks to read, so nothing shows which endpoints require sign-in or validate their input. Declare routes with ForkLaunch contracts, or run `forklaunch score` online for a full source review.\n"
+}

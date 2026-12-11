@@ -15,3 +15,9 @@ With the development dependencies installed, run `pytest -q` and `python scripts
 | Which decisions were attempted with stale context? | Filter audit.json by policy_decision equal to stale-context. The resource ID identifies the product and version. |
 | Which tool calls were blocked by policy? | Filter action equal to egress.blocked. The destination, reason, actor and resource identify the rejected invocation. |
 | Which classified fields were redacted before egress? | Read redacted_fields on egress.allowed. The review policy removed borrower_alias and cash_bucket before adapter invocation. |
+
+## Recorded Forklaunch assessment
+
+The offline report card scored the entire repository at SDK commit `61cad6d` **10/100**. Security scored 25/100, compliance and governance scored zero, and scalability and observability were unassessed. Eight checklist items lacked recognizable evidence and scored zero. The scanner reported one finding about advisory coverage. Its cache lacked assessments for 25 pinned versions, leaving dependency vulnerability status unresolved. This run scored the two modes together. The API tests and event trail above provide mode-specific evidence.
+
+Reproduce with `fl score --path . --offline --json --pretty` after checkout. The assessment CLI is optional and separate from SDK construction and execution. [Full machine-readable result](evidence/report-card.json)
